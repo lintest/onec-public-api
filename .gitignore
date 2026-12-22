@@ -1,0 +1,18 @@
+# Локальный ключ доступа 1С — никогда не коммитим
+secrets.local.ts
+*.local.ts
+
+# Отладочный лог расширения
+onec-debug.log
+*.log
+
+# Зависимости и артефакты сборки
+node_modules/
+dist/
+*.tsbuildinfo
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

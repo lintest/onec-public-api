@@ -1,0 +1,33 @@
+{
+	"name": "pi-provider-onec-public-api",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"description": "Pi provider extension: 1С:Напарник public API (https://code.1c.ai/public-api/)",
+	"keywords": [
+		"pi-package",
+		"pi-extension",
+		"1c",
+		"onec",
+		"provider"
+	],
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/lintest/onec-public-api.git"
+	},
+	"homepage": "https://github.com/lintest/onec-public-api#readme",
+	"bugs": {
+		"url": "https://github.com/lintest/onec-public-api/issues"
+	},
+	"pi": {
+		"extensions": [
+			"./index.ts"
+		]
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-ai": "*",
+		"@earendil-works/pi-coding-agent": "*",
+		"@earendil-works/pi-tui": "*"
+	}
+}
