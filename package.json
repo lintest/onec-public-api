@@ -1,7 +1,6 @@
 {
 	"name": "pi-provider-onec-public-api",
-	"version": "0.1.0",
-	"private": true,
+	"version": "0.2.0",
 	"type": "module",
 	"description": "Pi provider extension: 1С:Напарник public API (https://code.1c.ai/public-api/)",
 	"keywords": [
@@ -25,9 +24,23 @@
 			"./index.ts"
 		]
 	},
+	"scripts": {
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"check": "npm run typecheck && npm test"
+	},
 	"peerDependencies": {
 		"@earendil-works/pi-ai": "*",
 		"@earendil-works/pi-coding-agent": "*",
 		"@earendil-works/pi-tui": "*"
+	},
+	"devDependencies": {
+		"@earendil-works/pi-ai": "1.11.0",
+		"@earendil-works/pi-coding-agent": "1.11.0",
+		"@earendil-works/pi-tui": "1.11.0",
+		"@types/node": "^24.0.0",
+		"typescript": "^5.9.0",
+		"vitest": "^3.2.0"
 	}
 }
