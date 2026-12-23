@@ -1,6 +1,6 @@
 {
 	"name": "pi-provider-onec-public-api",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"type": "module",
 	"description": "Pi provider extension: 1С:Напарник public API (https://code.1c.ai/public-api/)",
 	"keywords": [
