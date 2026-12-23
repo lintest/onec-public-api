@@ -108,7 +108,7 @@ export default function (pi: ExtensionAPI): void {
 	registerProvider(pi, currentContextWindow());
 
 	// Сервер сообщил фактический предел контекста — перерегистрируем провайдера,
-	// чтобы Pi компактил сессию по реальному лимиту, а не по ONEC_CONTEXT_WINDOW.
+	// чтобы Pi считал заполнение контекста по реальному лимиту, а не по ONEC_CONTEXT_WINDOW.
 	onContextLimit((limit) => {
 		try {
 			pi.unregisterProvider(PROVIDER_ID);
@@ -119,6 +119,21 @@ export default function (pi: ExtensionAPI): void {
 				message: error instanceof Error ? error.message : String(error),
 			});
 		}
+	});
+
+	// Автоматическая компактизация для 1С не нужна: история диалога живёт на
+	// сервере (мост отправляет только новое сообщение), а оценка токенов Pi по
+	// локальному транскрипту завышена. Отменяем только авто-триггеры (порог и
+	// overflow), ручной /compact оставляем рабочим. На остальных провайдерах
+	// поведение Pi не меняется.
+	pi.on("session_before_compact", (event, ctx) => {
+		if (ctx.model?.provider !== PROVIDER_ID) return;
+		if (event.reason === "manual") return;
+		debugLog("compaction_cancelled", { reason: event.reason, willRetry: event.willRetry });
+		if (event.reason === "overflow") {
+			ctx.ui.notify("1С: контекст переполнен — начните новый диалог командой /onec new.", "warning");
+		}
+		return { cancel: true };
 	});
 
 	const stopBudgetTimer = () => {
